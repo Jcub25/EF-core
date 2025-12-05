@@ -1,0 +1,24 @@
+﻿@model EF_core.Models.Persona
+
+<h2>Detalle de Persona</h2>
+
+<table class="table table-bordered" style="width: 300px;">
+    <tr>
+        <th>ID</th>
+        <td>@Model.Id</td>
+    </tr>
+
+    <tr>
+        <th>Nombre</th>
+        <td>@Model.Nombre</td>
+    </tr>
+
+    <tr>
+        <th>Edad</th>
+        <td>@Model.Edad</td>
+    </tr>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+<a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Eliminar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

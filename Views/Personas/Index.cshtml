@@ -1,0 +1,60 @@
+﻿@model IEnumerable<EF_core.Models.Persona>
+
+@{
+    ViewData["Title"] = "Personas registradas";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["Mensaje"] is string msg)
+{
+    <div class="alert alert-success" role="alert">
+        @msg
+    </div>
+}
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">+ Nueva Persona</a>
+    <a class="btn btn-info" asp-action="Buscar">Buscar</a>
+    <a class="btn btn-success" asp-action="MayoresDeEdad">Ver mayores de edad</a>
+</p>
+
+@if (ViewBag.PromedioEdad != null)
+{
+    <p><strong>Promedio de edad:</strong> @ViewBag.PromedioEdad</p>
+}
+
+@if (!Model.Any())
+{
+    <p>No hay personas registradas aún.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Edad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.Nombre</td>
+                    <td>@p.Email</td>
+                    <td>@p.Edad</td>
+                    <td>
+                        <a class="btn btn-sm btn-secondary" asp-action="Details" asp-route-id="@p.Id">Ver</a>
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@p.Id">Editar</a>
+                        <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@p.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

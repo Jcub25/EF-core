@@ -1,0 +1,28 @@
+﻿@model IEnumerable<EF_core.Models.Persona>
+
+<h2>Buscar Personas</h2>
+
+<form method="post" asp-action="Buscar">
+    <input type="text" name="nombre" placeholder="Nombre..." />
+    <input type="number" name="edad" placeholder="Edad..." />
+    <button type="submit">Buscar</button>
+</form>
+
+@if (Model != null && Model.Any())
+{
+    <h3>Resultados</h3>
+    <table class="table">
+        <tr><th>Nombre</th><th>Edad</th><th>Acciones</th></tr>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Nombre</td>
+                <td>@p.Edad</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@p.Id">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@p.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </table>
+}

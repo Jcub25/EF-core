@@ -1,0 +1,18 @@
+﻿@model EF_core.Models.Persona
+
+<h2>Eliminar Persona</h2>
+
+<div class="alert alert-danger">
+    <strong>¿Seguro que deseas eliminar este registro?</strong>
+</div>
+
+<div>
+    <h4>@Model.Nombre (@Model.Edad años)</h4>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
